@@ -1,0 +1,67 @@
+:root {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: #222;
+  background: #fff;
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --color-navy: #0f2d5b;
+  --color-evergreen: #075b52;
+  --color-evergreen-dark: #064b45;
+  --color-mint: #ddf5e8;
+  --color-mint-bright: #9af2a1;
+  --color-secondary: #00c896;
+  --color-blue: #5b8def;
+  --color-blue-soft: #e5eefe;
+  --color-amber: #ffb36b;
+  --color-ink: #222;
+  --color-body: #525e57;
+  --color-muted: #777c7a;
+  --color-border: #dee5df;
+  --color-border-dark: #414942;
+  --color-surface: #fff;
+  --color-surface-soft: #f5f7f5;
+  --color-footer: #222;
+  --color-footer-text: #c8d2ca;
+
+  --dashboard-primary-500: #0f2d5b;
+  --dashboard-primary-100: #eef2f8;
+  --dashboard-secondary-600: #0e936e;
+  --dashboard-secondary-500: #00c896;
+  --dashboard-secondary-400: #5ed5ab;
+  --dashboard-secondary-200: #b5efd6;
+  --dashboard-secondary-100: #ddfaed;
+  --dashboard-neutral-900: #101211;
+  --dashboard-neutral-500: #777c7a;
+  --dashboard-neutral-400: #959a98;
+  --dashboard-neutral-200: #f3f6f5;
+  --dashboard-neutral-100: #fefefe;
+  --dashboard-black-900: #2f2e2e;
+
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-body: 16px;
+  --font-size-lg: 20px;
+  --font-size-xl: 24px;
+  --font-size-2xl: 32px;
+  --font-size-3xl: 40px;
+  --font-size-display: 64px;
+
+  --line-height-xs: 20px;
+  --line-height-sm: 20px;
+  --line-height-body: 22px;
+  --line-height-lg: 24px;
+  --line-height-xl: 30px;
+  --line-height-2xl: 38px;
+  --line-height-3xl: 48px;
+  --line-height-display: 88px;
+
+  --page-gutter: 88px;
+  --content-width: 1264px;
+  --radius-card: 20px;
+  --radius-phone: 38px;
+  --shadow-card: 0 4px 16px #22222212, 0 0 18px #22222208;
+}
