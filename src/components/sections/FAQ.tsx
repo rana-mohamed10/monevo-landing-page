@@ -43,11 +43,7 @@ const questions = [
     answer:
       'This website is a front-end preview and does not connect to bank accounts or store financial data. For a live app, review its current privacy and security information.',
   },
-  {
-    question: 'Is Monevo free?',
-    answer:
-      "This preview does not include confirmed pricing. Check Monevo's official app listing or channels for current plan details.",
-  },
+
   {
     question: 'How can I get started?',
     answer:
