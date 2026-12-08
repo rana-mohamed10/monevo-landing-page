@@ -45,13 +45,6 @@
   line-height: 20px;
 }
 
-.app-preview-note {
-  margin-top: 48px;
-  color: #525e57;
-  font-size: 12px;
-  line-height: 20px;
-}
-
 .phone-frame--preview {
   width: 232px;
   height: 488.103px;
@@ -820,9 +813,6 @@
     gap: 12px;
   }
 
-  .app-preview-note {
-    margin-top: 32px;
-  }
 }
 
 @media (max-width: 1023px) {

@@ -67,9 +67,6 @@ function AppPreview() {
             </article>
           ))}
         </div>
-        <p className="app-preview-note">
-          All financial figures are example interface data.
-        </p>
       </div>
     </section>
   )
