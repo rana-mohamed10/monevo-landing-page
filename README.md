@@ -121,5 +121,4 @@ Build the project with `npm run build` and deploy the contents of `dist/` to any
 ## Future improvements
 
 - Connect the store badges and account link to their approved production destinations when supplied.
-- Validate the responsive adaptation against tablet and mobile Figma frames if those are added.
-- Implement the Profile screen after its Figma frame is supplied.
+
