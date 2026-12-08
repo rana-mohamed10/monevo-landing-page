@@ -53,10 +53,6 @@ function Hero() {
             <strong>80% of budget</strong>
             <span className="progress-track"><i style={{ width: '80%' }} /></span>
           </div>
-          <div className="hero-float-card hero-float-card--savings">
-            <span className="hero-float-card__label">Savings growth · illustrative</span>
-            <strong>EGP 4,000 added</strong>
-          </div>
         </div>
       </div>
     </section>

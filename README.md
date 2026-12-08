@@ -72,6 +72,8 @@ npm run preview
 
 The marketing page adapts responsively across the breakpoints above. Dashboard screens use the 390 px mobile Figma frames as their visual target and remain usable down to 320 px; wider viewports keep the mobile app canvas centered.
 
+Landing-page motion uses restrained section reveals and interaction transitions, with reduced-motion preferences respected.
+
 ## Components
 
 - `DashboardApp`: route selection for onboarding and mobile app screens.
@@ -90,16 +92,16 @@ The marketing page adapts responsively across the breakpoints above. Dashboard s
 - `HowItWorks`: the three setup steps.
 - `AppPreview`: five screen previews for Home, Allocation, Transactions, Analytics, and Savings.
 - `CustomerStories`: the three reserved story cards from the design.
-- `FAQ`: the supplied questions and the one answer present in the frame.
+- `FAQ`: ten product questions with a keyboard-accessible, one-at-a-time accordion.
 - `DownloadCTA` and `Footer`: final invitation, original illustration, navigation, and brand details.
 
 ## Design reference and assets
 
 The visual references are the [Monevo — Desktop frame](https://www.figma.com/design/LfH2xXrYhbWMcWABg8hriI/Fintech-App?node-id=192-99792), [onboarding frame](https://www.figma.com/design/LfH2xXrYhbWMcWABg8hriI/Fintech-App?node-id=57-302), [mobile Home frame](https://www.figma.com/design/LfH2xXrYhbWMcWABg8hriI/Fintech-App?node-id=22-2), [Budget frame](https://www.figma.com/design/LfH2xXrYhbWMcWABg8hriI/Fintech-App?node-id=96-748), [salary split frame](https://www.figma.com/design/LfH2xXrYhbWMcWABg8hriI/Fintech-App?node-id=112-1111), [salary editor overlay](https://www.figma.com/design/LfH2xXrYhbWMcWABg8hriI/Fintech-App?node-id=160-2102), [Insights frame](https://www.figma.com/design/LfH2xXrYhbWMcWABg8hriI/Fintech-App?node-id=218-1964), and the [floating navigation variants](https://www.figma.com/design/LfH2xXrYhbWMcWABg8hriI/Fintech-App?node-id=30-141). Figma-derived tokens are centralized in `src/styles/variables.css`; the dashboard uses Plus Jakarta Sans, with Inter for the Insights status-bar time.
 
-Original SVG/PNG assets are stored in `src/assets/figma/`, with dashboard-specific exports in `src/assets/figma/dashboard/`. The hero phone mockups use direct Figma frame renders (`hero-budget-screen.png` and `hero-home-screen.png`) so their screen UI is not re-created or altered. Plus Jakarta Sans and Inter are loaded from Google Fonts in `index.html`; sans-serif fallbacks are used if the font service is unavailable.
+Original SVG/PNG assets are stored in `src/assets/figma/`, with dashboard-specific exports in `src/assets/figma/dashboard/`. The hero phone mockups use direct Figma frame renders (`hero-budget-screen.png` and `hero-home-screen.png`). The “A Closer Look” phones use direct 2× exports of the screen contents for Home (`192:100862`), Allocation (`192:101014`), Transactions (`192:101172`), Analytics (`192:101256`), and Savings (`192:101337`), inside the existing phone frames. Plus Jakarta Sans and Inter are loaded from Google Fonts in `index.html`; sans-serif fallbacks are used if the font service is unavailable.
 
-The supplied designs do not provide app-store, social, login, legal, or company destination URLs. Store marks and labels without provided destinations are informational; no external destinations or submission behavior are fabricated. Eight FAQ answers are not present in the design, so they are not invented.
+The supplied designs do not provide app-store, social, login, legal, or company destination URLs. Store marks and labels without provided destinations are informational; no external destinations or submission behavior are fabricated. FAQ answers describe the preview and avoid unverified pricing or security claims.
 
 ## Dashboard routes
 
@@ -119,6 +121,5 @@ Build the project with `npm run build` and deploy the contents of `dist/` to any
 ## Future improvements
 
 - Connect the store badges and account link to their approved production destinations when supplied.
-- Add approved answers for the remaining FAQ items.
 - Validate the responsive adaptation against tablet and mobile Figma frames if those are added.
 - Implement the Profile screen after its Figma frame is supplied.

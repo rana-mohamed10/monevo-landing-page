@@ -129,7 +129,7 @@ function ProductVisual({ kind }: { kind: ProductVisualKind }) {
         <div className="assistant-panel">
           <div className="assistant-panel__heading">
             <img src={sparklesIcon} alt="" width="20" height="20" />
-            <div><strong>A little perspective.</strong><small>Illustrative preview · October summary</small></div>
+            <div><strong>A little perspective.</strong><small>October summary</small></div>
           </div>
           {[
             ['Spending pattern', 'Dining out is your largest wants category this month.'],

@@ -331,10 +331,13 @@ body:has(.dashboard-page)::-webkit-scrollbar {
   border-radius: 50%;
 }
 
-.home-quick-actions__icon img {
+.home-quick-actions__icon svg {
   width: 20px;
   height: 20px;
-  transform: rotate(45deg);
+  stroke: var(--dashboard-primary-500);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .home-recent-activities {
@@ -1046,7 +1049,6 @@ body:has(.dashboard-page)::-webkit-scrollbar {
 }
 
 .budget-salary:focus-visible,
-.salary-split-header a:focus-visible,
 .salary-split-header button:focus-visible,
 .salary-split-card button:focus-visible,
 .salary-modal button:focus-visible,
@@ -1209,33 +1211,28 @@ body:has(.dashboard-page)::-webkit-scrollbar {
   height: 46px;
   align-items: center;
   justify-content: space-between;
+  background: transparent;
 }
 
 .salary-split-header__title {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.salary-split-header__title h1 {
+  min-width: 0;
+  flex: 1;
   font-size: 14px;
   font-weight: 600;
   line-height: 20px;
 }
 
-.salary-split-header__back,
 .salary-split-header__edit {
   display: grid;
   width: 46px;
   height: 46px;
   flex: 0 0 46px;
   place-items: center;
-  border: 1px solid var(--dashboard-neutral-100);
+  border: 0;
   border-radius: 50%;
-  background: var(--dashboard-primary-100);
+  background: transparent;
 }
 
-.salary-split-header__back img,
 .salary-split-header__edit img {
   width: 20px;
   height: 20px;

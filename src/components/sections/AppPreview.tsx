@@ -1,42 +1,46 @@
 import SectionIntro from '../common/SectionIntro'
-import AppPreviewScreen from '../devices/AppPreviewScreen'
 import PhoneMockup, { type PhoneVariant } from '../devices/PhoneMockup'
+import closerHome from '../../assets/figma/closer-home.png'
+import closerAllocation from '../../assets/figma/closer-allocation.png'
+import closerTransactions from '../../assets/figma/closer-transactions.png'
+import closerAnalytics from '../../assets/figma/closer-analytics.png'
+import closerSavings from '../../assets/figma/closer-savings.png'
 
 const previews: Array<{
   label: string
-  fidelity: string
   description: string
   variant: PhoneVariant
+  screenImage: string
 }> = [
   {
     label: 'Home',
-    fidelity: 'Original app screen',
     description: 'Your everyday overview.',
     variant: 'dashboard',
+    screenImage: closerHome,
   },
   {
     label: 'Allocation',
-    fidelity: 'Original app screen',
     description: 'A place for every priority.',
     variant: 'allocation',
+    screenImage: closerAllocation,
   },
   {
     label: 'Transactions',
-    fidelity: 'Illustrative preview',
     description: 'Every payment, organized.',
     variant: 'transactions',
+    screenImage: closerTransactions,
   },
   {
     label: 'Analytics',
-    fidelity: 'Illustrative preview',
     description: 'See the story in your spending.',
     variant: 'analytics',
+    screenImage: closerAnalytics,
   },
   {
     label: 'Savings',
-    fidelity: 'Illustrative preview',
     description: 'Keep your next goal in view.',
     variant: 'savings',
+    screenImage: closerSavings,
   },
 ]
 
@@ -54,17 +58,16 @@ function AppPreview() {
           {previews.map((preview) => (
             <article className="phone-gallery__item" key={preview.label}>
               <span className="phone-gallery__label">{preview.label}</span>
-              <PhoneMockup variant={preview.variant} size="preview">
-                <AppPreviewScreen variant={preview.variant} />
-              </PhoneMockup>
-              <span className="phone-gallery__fidelity">{preview.fidelity}</span>
+              <PhoneMockup
+                variant={preview.variant}
+                size="preview"
+                screenImage={preview.screenImage}
+              />
               <p>{preview.description}</p>
             </article>
           ))}
         </div>
         <p className="app-preview-note">
-          Home and allocation are faithful copies of the supplied app. Transactions,
-          analytics and savings are illustrative previews in the same product language.
           All financial figures are example interface data.
         </p>
       </div>

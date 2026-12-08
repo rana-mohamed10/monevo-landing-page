@@ -1,11 +1,45 @@
 import type { ReactNode } from 'react'
 import balanceTrend from '../../assets/figma/dashboard/balance-trend.svg'
 import homeDivider from '../../assets/figma/dashboard/home-divider.svg'
-import quickActionArrow from '../../assets/figma/dashboard/quick-action-arrow.svg'
 import DashboardHeader from './DashboardHeader'
 import DeviceStatusBar from './DeviceStatusBar'
 
-const quickActions = ['Send', 'Receive', 'Bills', 'Donations'] as const
+const quickActions = [
+  { label: 'Send', icon: 'send' },
+  { label: 'Receive', icon: 'receive' },
+  { label: 'Bills', icon: 'bills' },
+  { label: 'Donations', icon: 'donations' },
+] as const
+
+function QuickActionIcon({ icon }: { icon: (typeof quickActions)[number]['icon'] }) {
+  if (icon === 'send') {
+    return (
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M5 19L19 5M9 5h10v10" />
+      </svg>
+    )
+  }
+  if (icon === 'receive') {
+    return (
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M19 5L5 19M15 19H5V9" />
+      </svg>
+    )
+  }
+  if (icon === 'bills') {
+    return (
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M7 3.5h10a2 2 0 0 1 2 2v15l-3-1.8-3 1.8-3-1.8-3 1.8v-15a2 2 0 0 1 2-2Z" />
+        <path d="M9.5 8.5h5M9.5 12h5M9.5 15.5h3" />
+      </svg>
+    )
+  }
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M12 20.2S4.5 15.7 4.5 9.7A4.2 4.2 0 0 1 12 7.1a4.2 4.2 0 0 1 7.5 2.6c0 6-7.5 10.5-7.5 10.5Z" />
+    </svg>
+  )
+}
 
 const activities = [
   { initial: 'C', name: 'Coffee Lab', amount: '540.16', direction: 'out' },
@@ -16,12 +50,12 @@ const activities = [
 function QuickActions() {
   return (
     <section className="home-quick-actions" aria-label="Quick actions">
-      {quickActions.map((action) => (
-        <div className="home-quick-actions__item" key={action}>
+      {quickActions.map(({ label, icon }) => (
+        <div className="home-quick-actions__item" key={label}>
           <span className="home-quick-actions__icon" aria-hidden="true">
-            <img src={quickActionArrow} alt="" />
+            <QuickActionIcon icon={icon} />
           </span>
-          <span>{action}</span>
+          <span>{label}</span>
         </div>
       ))}
     </section>

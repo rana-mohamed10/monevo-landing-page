@@ -394,11 +394,6 @@
     bottom: 17%;
   }
 
-  .hero-float-card--savings {
-    bottom: 4%;
-    left: 2%;
-  }
-
   .value-strip {
     min-height: 0;
     padding-block: 28px;
@@ -602,17 +597,16 @@
   }
 
   .faq-item--open {
-    gap: 14px;
     border-radius: 15px;
   }
 
-  .faq-question h3,
-  .faq-item > p {
+  .faq-question button > span,
+  .faq-answer p {
     font-size: 14px;
     line-height: 21px;
   }
 
-  .faq-question img {
+  .faq-question__icon {
     width: 22px;
     height: 22px;
   }

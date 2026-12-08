@@ -4,7 +4,6 @@ import SectionIntro from '../common/SectionIntro'
 const metrics = [
   { label: 'Income', value: '24,000' },
   { label: 'Expenses', value: '16,000' },
-  { label: 'Savings contribution', value: '4,000' },
   { label: 'Available balance', value: '4,000' },
 ]
 

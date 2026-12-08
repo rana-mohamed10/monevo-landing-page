@@ -4,7 +4,6 @@ import savingsIcon from '../../assets/figma/features-piggy-bank1-2d255a94.svg'
 import wantsIcon from '../../assets/figma/features-wishlist-heart1-924d5618.svg'
 import minusIcon from '../../assets/figma/features-fi-sr-minus-small-86ced491.svg'
 import plusIcon from '../../assets/figma/features-fi-sr-plus-small-f2590f70.svg'
-import backIcon from '../../assets/figma/features-turn-left1-1005afce.svg'
 import editIcon from '../../assets/figma/features-pencil2-5cd7f3c3.svg'
 import DeviceStatusBar from './DeviceStatusBar'
 import SalaryManagementModal, { type AllocationPercentages } from './SalaryManagementModal'
@@ -126,12 +125,7 @@ export default function SalaryAllocationScreen() {
     <main className="dashboard-page dashboard-salary-split" data-node-id="112:1111">
       <DeviceStatusBar variant="home" />
       <header className="salary-split-header">
-        <div className="salary-split-header__title">
-          <a className="salary-split-header__back" href="/app/budget" aria-label="Back to Budget">
-            <img src={backIcon} alt="" />
-          </a>
-          <h1>Split My Salary</h1>
-        </div>
+        <h1 className="salary-split-header__title">Split My Salary</h1>
         <button
           className="salary-split-header__edit"
           type="button"

@@ -127,6 +127,7 @@
   position: absolute;
   left: 50%;
   display: flex;
+  width: max-content;
   align-items: center;
   justify-content: center;
   background: #fff;
@@ -266,14 +267,6 @@
   width: 13.538px;
   height: 13.538px;
   object-fit: contain;
-}
-
-.app-preview-screen__fidelity {
-  color: #525e57;
-  font-size: 7.897px;
-  font-weight: 500;
-  line-height: 11.282px;
-  white-space: nowrap;
 }
 
 .app-preview-summary {
@@ -630,14 +623,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #eef2f8;
 }
 
 .app-preview-allocation__title {
-  gap: 9.026px;
+  gap: 12px;
 }
 
-.app-preview-allocation__title > span,
 .app-preview-allocation__edit {
   display: flex;
   width: 25.949px;
@@ -648,7 +639,6 @@
   border-radius: 28.205px;
 }
 
-.app-preview-allocation__title > span img,
 .app-preview-allocation__edit img {
   width: 6.364px;
   height: 7.637px;

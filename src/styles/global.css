@@ -137,7 +137,10 @@ ol {
   line-height: var(--line-height-body);
   text-align: center;
   text-decoration: none;
-  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+  transition:
+    background-color 180ms cubic-bezier(0.25, 1, 0.5, 1),
+    border-color 180ms cubic-bezier(0.25, 1, 0.5, 1),
+    transform 180ms cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 .button:hover {
@@ -283,6 +286,10 @@ ol {
   font-weight: 500;
   line-height: var(--line-height-sm);
   text-decoration: none;
+}
+
+.primary-nav a {
+  transition: color 180ms cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 .primary-nav a:hover,
@@ -434,11 +441,6 @@ ol {
 .hero-float-card--spending {
   right: -2%;
   bottom: 17%;
-}
-
-.hero-float-card--savings {
-  bottom: 4%;
-  left: 10%;
 }
 
 .progress-track,
@@ -1229,6 +1231,9 @@ ol {
   padding: 40px;
   border-radius: var(--radius-card);
   background: var(--color-surface-soft);
+  transition:
+    transform 240ms cubic-bezier(0.25, 1, 0.5, 1),
+    box-shadow 240ms cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 .feature-block--wide {
@@ -1434,11 +1439,19 @@ ol {
 }
 
 .app-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   padding: 11px 12px;
   border: 1px solid var(--color-border);
   border-radius: 9px;
   color: var(--color-muted);
   font-size: var(--font-size-xs);
+  line-height: 1;
+}
+
+.app-search img {
+  flex: 0 0 auto;
 }
 
 .transaction-tabs {
@@ -1802,7 +1815,6 @@ ol {
 }
 
 .analytics-section {
-  min-height: 1441px;
   background: var(--color-footer);
   color: #fff;
 }
@@ -1839,7 +1851,7 @@ ol {
 
 .metric-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
   margin-bottom: 24px;
 }
@@ -2172,6 +2184,9 @@ ol {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
   background: #fff;
+  transition:
+    transform 240ms cubic-bezier(0.25, 1, 0.5, 1),
+    box-shadow 240ms cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 .story-card h3 {
@@ -2206,46 +2221,118 @@ ol {
 }
 
 .faq-item {
+  overflow: hidden;
   padding: 24px;
   border-bottom: 1px solid var(--color-border);
   background: #fff;
+  transition:
+    background-color 240ms cubic-bezier(0.25, 1, 0.5, 1),
+    border-radius 240ms cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 .faq-item--open {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  border: 0;
+  border-bottom-color: transparent;
   border-radius: var(--radius-card);
   background: #ddf5e8;
 }
 
 .faq-question {
+  margin: 0;
+}
+
+.faq-question button {
   display: flex;
+  width: 100%;
   min-height: 44px;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
 }
 
-.faq-question h3 {
+.faq-question button:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid var(--color-evergreen);
+  outline-offset: 4px;
+}
+
+.faq-question button > span {
   color: var(--color-ink);
   font-size: var(--font-size-body);
   font-weight: 600;
   line-height: var(--line-height-body);
 }
 
-.faq-question img {
+.faq-question__icon {
   width: 24px;
   height: 24px;
   flex: 0 0 auto;
   object-fit: contain;
+  transition: transform 280ms cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-.faq-item > p {
+.faq-item--open .faq-question__icon {
+  transform: rotate(45deg);
+}
+
+.faq-answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 360ms cubic-bezier(0.25, 1, 0.5, 1),
+    opacity 240ms cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.faq-item--open .faq-answer {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.faq-answer__inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.faq-answer p {
+  padding-top: 18px;
   color: var(--color-body);
   font-size: var(--font-size-body);
   line-height: var(--line-height-body);
+}
+
+@media (hover: hover) {
+  .feature-block:hover,
+  .story-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-card);
+  }
+
+  .hero-float-card:hover {
+    transform: translateY(-3px);
+  }
+}
+
+.hero-float-card {
+  transition: transform 240ms cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.motion-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 520ms cubic-bezier(0.25, 1, 0.5, 1),
+    transform 520ms cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.motion-reveal.is-visible {
+  opacity: 1;
+  transform: none;
 }
 
 .download-section {

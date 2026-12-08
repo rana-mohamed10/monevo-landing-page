@@ -7,6 +7,7 @@ import homeIcon from '../../assets/figma/app-preview-house-chimney-blank1-a298eb
 import allocationHomeIcon from '../../assets/figma/app-preview-fi-rr-home-ce0bbe14.svg'
 import profileIcon from '../../assets/figma/app-preview-fi-rr-user-af5736c9.svg'
 import insightsIcon from '../../assets/figma/app-preview-insights21-fcd28b19.svg'
+import activeInsightsIcon from '../../assets/figma/app-preview-insights20-f1bb9950.svg'
 import timeIcon from '../../assets/figma/app-preview-941-0d113687.svg'
 import statusBattery from '../../assets/figma/app-preview-ios-battery-full-11e5f6ac.svg'
 import statusSignal from '../../assets/figma/app-preview-ios-signal-f64baa82.svg'
@@ -20,15 +21,14 @@ import plusIcon from '../../assets/figma/app-preview-fi-sr-plus-small-a10e8687.s
 import pencilIcon from '../../assets/figma/app-preview-pencil2-07c6c53d.svg'
 import piggyBankIcon from '../../assets/figma/app-preview-piggy-bank1-c2c8c9f0.svg'
 import searchIcon from '../../assets/figma/app-preview-search-4fd534f0.svg'
-import turnBackIcon from '../../assets/figma/app-preview-turn-left1-0e5923b9.svg'
 import wishlistIcon from '../../assets/figma/app-preview-wishlist-heart1-a2a7e325.svg'
 
 type NavigationTab = 'Home' | 'Budget' | 'Insights' | 'Profile'
 
-const navigationTabs: Array<{ name: NavigationTab; icon: string }> = [
+const navigationTabs: Array<{ name: NavigationTab; icon: string; activeIcon?: string }> = [
   { name: 'Home', icon: homeIcon },
   { name: 'Budget', icon: budgetIcon },
-  { name: 'Insights', icon: insightsIcon },
+  { name: 'Insights', icon: insightsIcon, activeIcon: activeInsightsIcon },
   { name: 'Profile', icon: profileIcon },
 ]
 
@@ -42,12 +42,12 @@ function PreviewNavigation({
   return (
     <div className={`app-preview-nav app-preview-nav--${size}`} aria-hidden="true">
       <div className="app-preview-nav__pill">
-        {navigationTabs.map(({ name, icon }) => (
+        {navigationTabs.map(({ name, icon, activeIcon }) => (
           <span
             className={`app-preview-nav__item${activeTab === name ? ' is-active' : ''}`}
             key={name}
           >
-            <img src={icon} alt="" />
+            <img src={activeTab === name ? activeIcon ?? icon : icon} alt="" />
             {activeTab === name && <span>{name}</span>}
           </span>
         ))}
@@ -72,11 +72,11 @@ function DeviceStatus() {
   )
 }
 
-function AppHeader({ title }: { title: string }) {
+function AppHeader({ title, showNotification = true }: { title: string; showNotification?: boolean }) {
   return (
     <div className="app-preview-screen__header">
       <span>{title}</span>
-      <img src={bellIcon} alt="" />
+      {showNotification && <img src={bellIcon} alt="" />}
     </div>
   )
 }
@@ -84,17 +84,18 @@ function AppHeader({ title }: { title: string }) {
 function IllustrativeScreen({
   title,
   activeTab,
+  showNotification = true,
   children,
 }: {
   title: string
   activeTab: NavigationTab
+  showNotification?: boolean
   children: ReactNode
 }) {
   return (
     <div className="app-preview-illustrative-screen">
       <DeviceStatus />
-      <AppHeader title={title} />
-      <p className="app-preview-screen__fidelity">Illustrative preview</p>
+      <AppHeader title={title} showNotification={showNotification} />
       {children}
       <PreviewNavigation activeTab={activeTab} size="mini" />
     </div>
@@ -111,7 +112,7 @@ const transactionRows = [
 
 function TransactionsScreen() {
   return (
-    <IllustrativeScreen title="Transactions" activeTab="Budget">
+    <IllustrativeScreen title="Transactions" activeTab="Budget" showNotification={false}>
       <div className="app-preview-summary">
         <span>October expenses</span>
         <strong>EGP 16,000</strong>
@@ -253,9 +254,6 @@ function AllocationScreen() {
       <AllocationStatus />
       <div className="app-preview-allocation__header">
         <div className="app-preview-allocation__title">
-          <span>
-            <img src={turnBackIcon} alt="" />
-          </span>
           <strong>Split My Salary</strong>
         </div>
         <span className="app-preview-allocation__edit">
